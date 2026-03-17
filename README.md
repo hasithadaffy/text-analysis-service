@@ -161,6 +161,13 @@ DATABASE_URL=postgresql://username:password@localhost:5432/analysis_db
 poetry run uvicorn app.main:app --reload
 ```
 
+or
+
+```
+fastapi dev
+```
+
+
 The API will be available at:
 
 ```
