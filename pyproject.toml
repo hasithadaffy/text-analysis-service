@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "text-analysis-service"
+version = "0.1.0"
+description = ""
+authors = ["Hasitha De Silva <hasithadman@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "3.10"
+fastapi = {extras = ["standard"], version = "^0.135.1"}
+sqlalchemy = "^2.0.48"
+google-genai = "^1.67.0"
+psycopg2-binary = "^2.9.11"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
