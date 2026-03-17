@@ -17,9 +17,22 @@ def analyse_input_with_llm(input: str):
     Text: {input}
     """
 
-    response = client.models.generate_content(
-        model="gemini-3-flash-preview",
-        contents=prompt
-    )
+    try:
+        response = client.models.generate_content(
+            model="gemini-3-flash-preview",
+            contents=prompt
+        )
 
-    return json.loads(response.text)
+        if not response or not response.text:
+            raise RuntimeError("Empty response received from Gemini")
+
+        raw_text = response.text.strip()
+
+        try:
+            return json.loads(raw_text)
+
+        except json.JSONDecodeError:
+            raise ValueError("Failed to parse Gemini response as JSON")
+
+    except Exception as e:
+        raise RuntimeError(f"Gemini API request failed: {str(e)}")
