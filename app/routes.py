@@ -5,7 +5,7 @@ from app.database import get_database
 from app.schemas import AnalyseRequest, AnalyseResponse
 from app.services import create_analysis, get_analysis_by_id
 
-router = APIRouter()
+router = APIRouter(prefix="/api/v1")
 
 
 @router.post("/analyse", response_model=AnalyseResponse)

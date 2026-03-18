@@ -6,7 +6,7 @@ from app.settings import settings
 client = genai.Client(api_key=settings.GEMINI_API_KEY)
 
 
-def analyse_input_with_llm(input: str):
+def analyse_input_with_llm(text: str):
 
     prompt = f"""
     Return a valid JSON object only.
@@ -14,7 +14,7 @@ def analyse_input_with_llm(input: str):
     Do not wrap the JSON in backticks.
     Use exactly these keys: sentiment, category, summary
     
-    Text: {input}
+    Text: {text}
     """
 
     try:
